@@ -15,13 +15,18 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+      - name: Configurar nombre Go Music en Android
+        run: |
+          mkdir -p androidApp/src/main/res/values
+          echo '<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">Go Music</string></resources>' > androidApp/src/main/res/values/strings.xml
       - name: Dar permisos a Gradle
         run: chmod +x gradlew
       - name: Compilar APK de Go Music
-        run: ./gradlew assembleDebug
+        run: ./gradlew :androidApp:assembleFossDebug
       - name: Subir APK listo
         uses: actions/upload-artifact@v4
         with:
           name: Go-Music-APK
-          path: androidApp/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/**/*.apk
+          
           
